@@ -1,7 +1,7 @@
-const express = require("express");
-const { User } = require("../model/auth");
-const { validateLogin, validateSignup } = require("../lib/utils");
-const { AuthMiddleware } = require("../middleware/auth");
+import express from "express";
+import { User } from "../model/auth.js";
+import { validateLogin, validateSignup } from "../lib/utils.js";
+import { AuthMiddleware } from "../middleware/auth.js";
 
 const authRouter = express.Router();
 
@@ -140,6 +140,4 @@ authRouter.post("/logout", (req, res) => {
   }
 });
 
-module.exports = {
-  authRouter,
-};
+export { authRouter };

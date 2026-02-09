@@ -1,14 +1,13 @@
-const dotenv = require('dotenv');
+import dotenv from 'dotenv';
 dotenv.config();
-
-const express = require('express');
-const cookieParser = require('cookie-parser');
-const connectDB = require('./config/database');
-const {authRouter} = require('./router/auth.js');
-const { productRouter } = require('./router/product.js');
-const { superAdminRouter } = require("./router/superadmin.js");
-const cors = require('cors');
-const { AuthMiddleware } = require('./middleware/auth.js');
+import express from 'express';
+import cookieParser from 'cookie-parser';
+import connectDB from './config/database.js';
+import { authRouter } from './router/auth.js';
+import { productRouter } from './router/product.js';
+import { superAdminRouter } from "./router/superadmin.js";
+import cors from 'cors';
+import { AuthMiddleware } from './middleware/auth.js';
 
 
 const app = express();

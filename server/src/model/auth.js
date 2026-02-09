@@ -1,6 +1,6 @@
-const mongoose = require("mongoose");
-const bcrypt = require("bcrypt");
-const jwt = require("jsonwebtoken");
+import mongoose from "mongoose";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 const userSchema = new mongoose.Schema(
   {
@@ -14,15 +14,13 @@ const userSchema = new mongoose.Schema(
     },
     password: { type: String, required: true },
 
-    // ✅ NEW: Role for authorization
-    // Default users are "user". Only trusted users should be promoted to admin/superadmin.
+    //Role for auth
     role: {
       type: String,
       enum: ["user", "admin", "superadmin"],
       default: "user",
     },
 
-    // ✅ NEW: Restaurant name for admins
     restaurantName: {
       type: String,
       trim: true,
@@ -32,24 +30,24 @@ const userSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-// 🔐 HASH PASSWORD (FIXED)
+//  HASH PASSWORD BEFORE SAVE
 userSchema.pre("save", async function () {
   if (!this.isModified("password")) return;
   this.password = await bcrypt.hash(this.password, 10);
 });
 
-// 🔍 PASSWORD CHECK
+//  PASSWORD CHECK
 userSchema.methods.validatePassword = function (password) {
   return bcrypt.compare(password, this.password);
 };
 
-// 🔑 JWT
+// JWT
 userSchema.methods.getJwt = function () {
   return jwt.sign({ id: this._id }, process.env.SECRET_KEY, {
     expiresIn: "1d",
   });
 };
 
-module.exports = {
-  User: mongoose.model("User", userSchema),
-};
+const User = mongoose.model("User", userSchema);
+
+export { User };

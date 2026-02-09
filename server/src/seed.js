@@ -1,8 +1,8 @@
-const mongoose = require("mongoose");
-const dotenv = require("dotenv");
-const { Product } = require("./model/products");
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+import { Product } from "./model/products.js";
 
-dotenv.config(); // loads server/.env
+dotenv.config();
 
 const connectDB = async () => {
   try {

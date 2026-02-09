@@ -10,7 +10,6 @@ const RequireRole = (allowedRoles = []) => {
         });
       }
 
-      // ✅ Prefer effective role from AuthMiddleware
       const role = req.userRole || user.role || "user";
 
       if (!allowedRoles.includes(role)) {
@@ -30,4 +29,4 @@ const RequireRole = (allowedRoles = []) => {
   };
 };
 
-module.exports = { RequireRole };
+export { RequireRole };

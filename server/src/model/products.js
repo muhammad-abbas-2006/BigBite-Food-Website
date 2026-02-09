@@ -1,8 +1,7 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
+import validator from 'validator';
 
 const {Schema} = mongoose;
-const validator = require('validator');
-
 
 const ProductSchema = new Schema({
     name: {
@@ -41,13 +40,13 @@ const ProductSchema = new Schema({
             }
         }
     },
-    // ✅ NEW: Admin who uploaded the product
+    // Admin who uploaded the product
     adminId: {
         type: Schema.Types.ObjectId,
         ref: 'User',
         required: true
     },
-    // ✅ NEW: Restaurant name for display
+    // Restaurant name for display
     restaurantName: {
         type: String,
         trim: true,
@@ -61,6 +60,4 @@ const ProductSchema = new Schema({
 })
 
 const Product = mongoose.model('Product', ProductSchema);
-module.exports = {
-    Product
-};
+export { Product };

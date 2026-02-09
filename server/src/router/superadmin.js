@@ -1,7 +1,7 @@
-const express = require("express");
-const { User } = require("../model/auth");
-const { AuthMiddleware } = require("../middleware/auth");
-const { RequireRole } = require("../middleware/role");
+import express from "express";
+import { User } from "../model/auth.js";
+import { AuthMiddleware } from "../middleware/auth.js";
+import { RequireRole } from "../middleware/role.js";
 
 const superAdminRouter = express.Router();
 
@@ -122,4 +122,4 @@ superAdminRouter.patch(
   },
 );
 
-module.exports = { superAdminRouter };
+export { superAdminRouter };

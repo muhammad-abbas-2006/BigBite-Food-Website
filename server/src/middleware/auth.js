@@ -1,5 +1,5 @@
-const jwt = require("jsonwebtoken");
-const { User } = require("../model/auth");
+import jwt from "jsonwebtoken";
+import { User } from "../model/auth.js";
 
 const normalizeEmail = (v) => (v || "").toString().trim().toLowerCase();
 
@@ -19,8 +19,7 @@ const AuthMiddleware = async (req, res, next) => {
     if (!user) {
       throw new Error("User not found");
     }
-
-    // ✅ Effective role: superadmin allowed ONLY if email matches SUPERADMIN_EMAIL
+    
     const superAdminEmail = normalizeEmail(process.env.SUPERADMIN_EMAIL);
     let effectiveRole = user.role || "user";
 
@@ -42,6 +41,4 @@ const AuthMiddleware = async (req, res, next) => {
   }
 };
 
-module.exports = {
-  AuthMiddleware,
-};
+export { AuthMiddleware };

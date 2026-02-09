@@ -1,9 +1,9 @@
-const express = require("express");
-const { User } = require("../model/auth");
-const bcrypt = require("bcrypt");
-const { AuthMiddleware } = require("../middleware/auth");
-const { Product } = require("../model/products");
-const { RequireRole } = require("../middleware/role"); // ✅ FIXED IMPORT
+import express from "express";
+import { User } from "../model/auth.js";
+import bcrypt from "bcrypt";
+import { AuthMiddleware } from "../middleware/auth.js";
+import { Product } from "../model/products.js";
+import { RequireRole } from "../middleware/role.js";
 const productRouter = express.Router();
 
 productRouter.get("/getAllProducts", async (req, res) => {
@@ -107,6 +107,4 @@ productRouter.patch(
   },
 );
 
-module.exports = {
-  productRouter,
-};
+export { productRouter };

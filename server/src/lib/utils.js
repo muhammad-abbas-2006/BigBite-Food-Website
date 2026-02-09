@@ -1,4 +1,4 @@
-const validator = require("validator");
+import validator from "validator";
 
 function validateSignup(req) {
   const { name, email, password } = req.body;
@@ -37,7 +37,4 @@ function validateLogin(req) {
   return { valid: true };
 }
 
-module.exports = {
-  validateSignup,
-  validateLogin,
-};
+export { validateSignup, validateLogin };
