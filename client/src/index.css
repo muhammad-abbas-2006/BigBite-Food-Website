@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8B0000;
+  --color-primary-foreground: #FFFFFF;
+  
+  --color-accent: #1a1a1a;
+  --color-accent-foreground: #FFFFFF;
+  
+  --color-neutral-50: #F5F5F5;
+  --color-neutral-100: #EEEEEE;
+  --color-neutral-200: #E0E0E0;
+  --color-neutral-900: #1a1a1a;
+
+  --font-display: "Dancing Script", cursive;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-urdu: "Dancing Script", cursive;
+}
+
+@layer base {
+  html {
+    background: linear-gradient(135deg, #F5F5F5 0%, #EEEEEE 100%);
+    color: var(--color-neutral-900);
+    font-family: var(--font-body);
+  }
+  
+  body {
+    background: linear-gradient(135deg, #F5F5F5 0%, #EEEEEE 100%);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: #8B0000;
+  }
+}
+
+/* Card specific styling - sans-serif for better readability */
+.card-content,
+.group h3,
+.group p {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8B0000, #1a1a1a);
+  border-radius: 10px;
+  border: 2px solid #F5F5F5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #1a1a1a, #8B0000);
+}
+html, body {
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}

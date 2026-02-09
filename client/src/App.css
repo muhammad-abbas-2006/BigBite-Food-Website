@@ -1,0 +1,222 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #8B0000aa);
+  transform: scale(1.1);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #1a1a1aaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(139, 0, 0, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(139, 0, 0, 0);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.food-float {
+  animation: float 3.5s ease-in-out infinite;
+}
+
+.pulse-hot {
+  animation: pulse-glow 2.5s infinite;
+}
+
+.bounce-in-animation {
+  animation: bounce-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(139, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(139, 0, 0, 0.15), transparent);
+  transition: left 0.5s ease;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card h3 {
+  font-size: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  transition: color 0.3s ease;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.card p {
+  font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #444;
+  font-weight: 500;
+}
+
+.card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(139, 0, 0, 0.2), 0 0 1px rgba(26, 26, 26, 0.1);
+  border-color: rgba(139, 0, 0, 0.3);
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* BigBite specific styles */
+.bigbite-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: linear-gradient(135deg, #8B0000 0%, #A20000 100%);
+  border: none;
+  box-shadow: 0 8px 16px rgba(139, 0, 0, 0.3);
+}
+
+.bigbite-button:hover {
+  box-shadow: 0 12px 24px rgba(139, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.bigbite-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%);
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bigbite-button:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+/* Modern Button Styles */
+button {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Input styling */
+input, select, textarea {
+  transition: all 0.3s ease;
+  border-color: #DDD;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #8B0000;
+  box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+}
+
+/* Text on dark backgrounds */
+.bg-\[var\(--color-primary\)\] h1,
+.bg-\[var\(--color-primary\)\] h2,
+.bg-\[var\(--color-primary\)\] h3,
+.bg-\[var\(--color-primary\)\] h4,
+.bg-\[var\(--color-primary\)\] h5,
+.bg-\[var\(--color-primary\)\] h6,
+.bg-\[#8B0000\] h1,
+.bg-\[#8B0000\] h2,
+.bg-\[#8B0000\] h3,
+.bg-\[#8B0000\] h4,
+.bg-\[#8B0000\] h5,
+.bg-\[#8B0000\] h6 {
+  color: white;
+}
+
+/* Hero section specific */
+section[class*="bg-\[var(--color-primary\)\]"] h1,
+section[class*="bg-\[var(--color-primary\)\]"] h2,
+section[class*="bg-\[var(--color-primary\)\]"] h3 {
+  color: white !important;
+}
+
+/* Auth layout dark section */
+div[class*="bg-\[var(--color-primary\)\]"] h1,
+div[class*="bg-\[var(--color-primary\)\]"] h2 {
+  color: white !important;
+}
+
